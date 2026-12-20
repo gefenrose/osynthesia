@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osynthesia Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background-color: #008080;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #111827;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* W95 Styling */
+    .w95-window {
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: 2px 2px 0px #000000;
+    }
+    .w95-inset {
+      background-color: #ffffff;
+      border-top: 2px solid #808080;
+      border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+    .w95-btn {
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      color: #000;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+    .w95-btn:active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+    .w95-btn-active {
+      background-color: #dfdfdf;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      font-weight: 700;
+    }
+    .w95-titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: #ffffff;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .toolbar {
+      padding: 8px;
+      border-bottom: 1px solid #666;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .content { padding: 14px; }
+    .statusbar {
+      border-top: 1px solid #666;
+      padding: 5px 10px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge-sync {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 3px;
+      font-weight: 400;
+    }
+
+    /* Layout Helpers */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .stat-label { font-size: 10px; text-transform: uppercase; color: #666; font-weight: 700; }
+    .stat-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .card { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
+    .alter-name { margin: 0; font-size: 16px; color: #000080; font-weight: 700; }
+    .alter-role { margin: 2px 0 0; font-size: 12px; color: #555; }
+    .front-badge { background: #1d4ed8; color: #fff; font-size: 10px; padding: 2px 5px; font-weight: 700; text-transform: uppercase; margin-left: 6px; }
+
+    /* Best At & Summons Boxes */
+    .box-best { background: #ecfdf5; border: 1px solid #6ee7b7; padding: 8px; }
+    .box-summon { background: #fffbeb; border: 1px solid #fcd34d; padding: 8px; }
+    .box-title-best { font-size: 11px; font-weight: 700; color: #064e3b; text-transform: uppercase; margin-bottom: 6px; }
+    .box-title-summon { font-size: 11px; font-weight: 700; color: #78350f; text-transform: uppercase; margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .chip-best { background: #d1fae5; border: 1px solid #10b981; color: #064e3b; font-size: 11px; padding: 2px 6px; display: inline-flex; align-items: center; gap: 4px; }
+    .chip-summon { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; font-size: 11px; padding: 2px 6px; display: inline-flex; align-items: center; gap: 4px; }
+    .chip-x { background: none; border: none; font-weight: 700; cursor: pointer; padding: 0; font-size: 12px; color: inherit; }
+    .chip-x:hover { color: #b91c1c; }
+    .tag { background: #e5e7eb; color: #374151; font-size: 10px; padding: 2px 5px; }
+
+    .inline-form { display: flex; gap: 4px; }
+    .input { width: 100%; padding: 5px 8px; font-size: 12px; font-family: inherit; outline: none; }
+    .notes { font-size: 12px; color: #374151; margin: 6px 0 0; }
+
+    /* Lock Screen */
+    .lock-wrap { min-height: 85vh; display: flex; align-items: center; justify-content: center; }
+    .lock-box { width: 100%; max-width: 300px; }
+    .lock-body { padding: 16px; text-align: center; }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .pin-input { width: 100%; text-align: center; font-size: 18px; letter-spacing: 5px; padding: 8px; font-family: monospace; outline: none; }
+    .error-box { background: #fee2e2; border: 1px solid #ef4444; color: #7f1d1d; font-size: 11px; padding: 5px; margin-bottom: 8px; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 50; }
+    .modal-box { width: 100%; max-width: 420px; }
+    .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+    .field label { display: block; font-weight: 700; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOCK SCREEN -->
+  <div id="lockScreen" class="lock-wrap">
+    <div class="w95-window lock-box">
+      <div class="w95-titlebar">
+        <span>🔒 Osynthesia Security</span>
+        <span>W95</span>
+      </div>
+      <div class="lock-body">
+        <div style="font-size: 30px; margin-bottom: 6px;">🔐</div>
+        <div style="font-weight: 700; color: #000080; font-size: 14px;">Osynthesia Tracker is Locked</div>
+        <div style="font-size: 11px; color: #444; margin: 4px 0 12px;">Enter your PIN to access the vault.</div>
+        <form id="unlockForm">
+          <input id="pinInput" type="password" inputmode="numeric" class="w95-inset pin-input" placeholder="••••" autocomplete="off" />
+          <div class="numpad" id="numpad"></div>
+          <div id="pinError" class="error-box hidden"></div>
+          <button type="submit" id="unlockSubmitBtn" class="w95-btn" style="width: 100%; font-weight: 700; padding: 7px;">Unlock Vault</button>
+        </form>
+        <div id="defaultPinHint" style="font-size: 10px; color: #555; border-top: 1px solid #999; margin-top: 12px; padding-top: 8px;">
+          Default PIN: <strong>1234</strong> — change it inside the app.
+        </div>
+        <div style="margin-top: 8px;">
+          <button type="button" id="resetPinBtn" class="w95-btn" style="font-size: 10px; padding: 3px 7px;">Reset PIN to 1234</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" class="container w95-window hidden">
+    <div class="w95-titlebar">
+      <span>🗂️ Osynthesia Tracker - [Obsidian Vault]</span>
+      <div class="btn-group">
+        <span id="syncStatus" class="badge-sync">● Saved Locally</span>
+        <button id="openPinModalBtn" class="w95-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;">🔑 PIN</button>
+        <button id="lockBtn" class="w95-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;">🔒 Lock</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button class="w95-btn tab-btn w95-btn-active" data-tab="dashboard">Dashboard</button>
+        <button class="w95-btn tab-btn" data-tab="alters" id="altersTabBtn">Alters (4)</button>
+        <button class="w95-btn tab-btn" data-tab="vault">Vault Explorer</button>
+        <button class="w95-btn tab-btn" data-tab="logs" id="logsTabBtn">Front Log (1)</button>
+      </div>
+      <div class="btn-group">
+        <button id="newAlterBtn" class="w95-btn" style="font-weight: 700;">+ New Alter</button>
+        <button id="exportMdBtn" class="w95-btn">Export .MD</button>
+        <button id="exportJsonBtn" class="w95-btn">Export JSON</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <div id="tab-dashboard">
+        <div class="grid-4">
+          <div class="w95-inset" style="padding: 10px;"><div class="stat-label">Vault Entries</div><div class="stat-val">38</div></div>
+          <div class="w95-inset" style="padding: 10px;"><div class="stat-label">Total Size</div><div class="stat-val">1.80 MB</div></div>
+          <div class="w95-inset" style="padding: 10px;"><div class="stat-label">Plugins</div><div class="stat-val" style="font-size: 13px;">Dataview, Templater</div></div>
+          <div class="w95-inset" style="padding: 10px;"><div class="stat-label">Theme</div><div class="stat-val" style="font-size: 13px;">W95 Retro</div></div>
+        </div>
+        <div id="activeFrontCard" class="w95-inset" style="padding: 14px;"></div>
+      </div>
+
+      <!-- ALTERS -->
+      <div id="tab-alters" class="hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+          <input id="alterSearch" type="text" class="w95-inset input" style="max-width: 400px;" placeholder="Search alters by name, role, tag, Best At, or Summons..." />
+          <span id="alterCountText" style="font-size: 12px; color: #333;"></span>
+        </div>
+        <div id="altersGrid" class="grid-2"></div>
+      </div>
+
+      <!-- VAULT EXPLORER -->
+      <div id="tab-vault" class="hidden">
+        <input id="vaultSearch" type="text" class="w95-inset input" style="max-width: 340px; margin-bottom: 10px;" placeholder="Filter vault paths..." />
+        <div id="vaultList" class="w95-inset" style="padding: 12px; font-family: monospace; font-size: 12px; max-height: 380px; overflow-y: auto;"></div>
+      </div>
+
+      <!-- FRONT LOG -->
+      <div id="tab-logs" class="hidden">
+        <div id="logsList" class="w95-inset" style="padding: 12px; max-height: 400px; overflow-y: auto;"></div>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <span>Osynthesia.zip • 100% Offline-Ready Local Storage</span>
+      <span id="statusCounts">Alters: 4 | Logs: 1</span>
+    </div>
+  </div>
+
+  <!-- ALTER CREATE/EDIT MODAL -->
+  <div id="alterModal" class="modal-backdrop hidden">
+    <div class="w95-window modal-box">
+      <div class="w95-titlebar">
+        <span id="alterModalTitle">Edit Alter</span>
+        <button id="closeAlterModalBtn" class="w95-btn" style="padding: 1px 6px;">×</button>
+      </div>
+      <form id="alterForm" class="modal-body">
+        <div class="field"><label>Name</label><input id="fName" class="w95-inset input" required /></div>
+        <div class="field"><label>Role</label><input id="fRole" class="w95-inset input" /></div>
+        <div class="field"><label style="color: #064e3b;">★ Best At (comma separated)</label><input id="fBestAt" class="w95-inset input" /></div>
+        <div class="field"><label style="color: #78350f;">⚡ Summons (comma separated)</label><input id="fSummons" class="w95-inset input" /></div>
+        <div class="field"><label>Tags (comma separated)</label><input id="fTags" class="w95-inset input" /></div>
+        <div class="field"><label>Notes</label><textarea id="fNotes" rows="3" class="w95-inset input"></textarea></div>
+        <div style="display: flex; justify-content: flex-end; gap: 6px; padding-top: 6px;">
+          <button type="button" id="cancelAlterModalBtn" class="w95-btn">Cancel</button>
+          <button type="submit" class="w95-btn" style="font-weight: 700;">Save Alter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHANGE PIN MODAL -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="w95-window" style="width: 100%; max-width: 300px;">
+      <div class="w95-titlebar">
+        <span>🔑 Change Vault PIN</span>
+        <button id="closePinModalBtn" class="w95-btn" style="padding: 1px 6px;">×</button>
+      </div>
+      <form id="changePinForm" class="modal-body">
+        <div class="field"><label>Current PIN</label><input id="curPin" type="password" class="w95-inset input" required /></div>
+        <div class="field"><label>New PIN (min 4 chars)</label><input id="newPin" type="password" class="w95-inset input" required /></div>
+        <div class="field"><label>Confirm New PIN</label><input id="confPin" type="password" class="w95-inset input" required /></div>
+        <div id="changePinErr" class="error-box hidden"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 6px;">
+          <button type="button" id="cancelPinModalBtn" class="w95-btn">Cancel</button>
+          <button type="submit" class="w95-btn" style="font-weight: 700;">Save PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'osynthesia_tracker_v1';
+      const PIN_KEY = 'osynthesia_pin_v1';
+      const DEFAULT_PIN = '1234';
+
+      const memoryStore = {};
+      function safeGetItem(key) {
+        try {
+          if (window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+      function safeSetItem(key, val) {
+        memoryStore[key] = String(val);
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, String(val));
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+      function safeRemoveItem(key) {
+        delete memoryStore[key];
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (e) {}
+      }
+
+      const INITIAL_ALTERS = [
+        {
+          id: 'diablo',
+          name: 'Diablo',
+          role: 'Protector / Gatekeeper',
+          status: 'Standby',
+          tags: ['protector', 'core'],
+          bestAt: ['Boundary setting', 'Crisis response', 'High-stress focus'],
+          summons: ['Heavy metal / rock', 'Sharp cold air', 'Protective instincts'],
+          notes: 'Modeled from Osynthesia/Alters/Diablo.md. Update details directly or via Edit.',
+        },
+        {
+          id: 'halman',
+          name: 'Halman',
+          role: 'Caretaker / Organizer',
+          status: 'Fronting',
+          tags: ['caretaker', 'daily-life'],
+          bestAt: ['Planning', 'Routine tracking', 'Admin tasks'],
+          summons: ['Coffee / morning checklist', 'Calm lo-fi music', 'Tidy workspace'],
+          notes: 'Modeled from Osynthesia/Alters/Halman.md. Keeps daily schedules moving.',
+        },
+        {
+          id: 'durandal',
+          name: 'Durandal',
+          role: 'Analyst / Archivist',
+          status: 'Standby',
+          tags: ['analyst', 'vault'],
+          bestAt: ['Research', 'Debugging', 'Writing documentation'],
+          summons: ['Complex puzzles', 'Obsidian vault notes', 'Quiet nights'],
+          notes: 'Modeled from Osynthesia/Alters/Durandal.md. Prefers structured notes and Dataview.',
+        },
+        {
+          id: 'am',
+          name: 'AM',
+          role: 'Creative / Observer',
+          status: 'Standby',
+          tags: ['creative', 'music'],
+          bestAt: ['Design', 'Brainstorming', 'Playlist curation'],
+          summons: ['ElectroSwing / retro aesthetics', 'Sketching', 'Late-night inspiration'],
+          notes: 'Modeled from Osynthesia/Alters/AM.md. Often fronts during creative projects.',
+        },
+      ];
+
+      const VAULT_FILES = [
+        'Osynthesia/Alters.md (330 B)',
+        'Osynthesia/Alters/Diablo.md (569 B)',
+        'Osynthesia/Alters/Halman.md (485 B)',
+        'Osynthesia/Alters/Durandal.md (523 B)',
+        'Osynthesia/Alters/AM.md (572 B)',
+        'Osynthesia/_templates/Alter Template.md (430 B)',
+        'Osynthesia/_obj/Alters.base (539 B)',
+        'Osynthesia/.obsidian/plugins/dataview/manifest.json (357 B)',
+        'Osynthesia/.obsidian/plugins/templater-obsidian/manifest.json (756 B)',
+        'Osynthesia/.obsidian/themes/W95/theme.css (18.5 KB)',
+        'Osynthesia/.obsidian/community-plugins.json (40 B)',
+        'Osynthesia/.obsidian/core-plugins.json (666 B)',
+        'Osynthesia/.obsidian/appearance.json (45 B)',
+        'Osynthesia/.obsidian/workspace.json (5.4 KB)',
+        'Osynthesia/.obsidian/workspace-mobile.json (4.5 KB)',
+      ];
+
+      const INITIAL_LOGS = [
+        {
+          id: 'log-1',
+          alterName: 'Halman',
+          timestamp: new Date().toLocaleString(),
+          note: 'Initial vault import from Osynthesia.zip (38 entries, 1.80 MB).',
+        },
+      ];
+
+      let alters = INITIAL_ALTERS;
+      let logs = INITIAL_LOGS;
+      let editingId = null;
+
+      try {
+        const saved = safeGetItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.alters)) alters = parsed.alters;
+          if (Array.isArray(parsed.logs)) logs = parsed.logs;
+        }
+      } catch (e) {}
+
+      function simpleHash(str) {
+        let h = 2166136261;
+        const s = 'osynthesia:' + str;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'h_' + (h >>> 0).toString(16);
+      }
+
+      function saveData() {
+        const syncEl = document.getElementById('syncStatus');
+        const persisted = safeSetItem(STORAGE_KEY, JSON.stringify({ alters, logs }));
+        if (syncEl) {
+          syncEl.textContent = persisted ? '● Saved Locally' : '● Session Memory';
+        }
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Lock Screen Setup
+      const numpad = document.getElementById('numpad');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+      const defaultPinHint = document.getElementById('defaultPinHint');
+      if (safeGetItem(PIN_KEY)) defaultPinHint.classList.add('hidden');
+
+      ['1','2','3','4','5','6','7','8','9','Clear','0','⌫'].forEach((k) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w95-btn';
+        btn.style.fontWeight = '700';
+        btn.textContent = k;
+        btn.onclick = () => {
+          pinError.classList.add('hidden');
+          if (k === 'Clear') pinInput.value = '';
+          else if (k === '⌫') pinInput.value = pinInput.value.slice(0, -1);
+          else if (pinInput.value.length < 10) pinInput.value += k;
+        };
+        numpad.appendChild(btn);
+      });
+
+      function attemptUnlock() {
+        const rawPin = (pinInput.value || '').trim();
+        if (!rawPin) {
+          pinError.textContent = 'Please enter a PIN (default: 1234).';
+          pinError.classList.remove('hidden');
+          return;
+        }
+        const entered = simpleHash(rawPin);
+        const savedPinHash = safeGetItem(PIN_KEY);
+        const expected = savedPinHash || simpleHash(DEFAULT_PIN);
+        if (entered === expected || rawPin === DEFAULT_PIN && !savedPinHash) {
+          document.getElementById('lockScreen').classList.add('hidden');
+          document.getElementById('mainApp').classList.remove('hidden');
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          renderAll();
+        } else {
+          pinError.textContent = 'Incorrect PIN. Default is 1234.';
+          pinError.classList.remove('hidden');
+          pinInput.value = '';
+        }
+      }
+
+      document.getElementById('unlockForm').onsubmit = (e) => {
+        e.preventDefault();
+        attemptUnlock();
+      };
+      document.getElementById('unlockSubmitBtn').onclick = (e) => {
+        e.preventDefault();
+        attemptUnlock();
+      };
+      document.getElementById('resetPinBtn').onclick = () => {
+        safeRemoveItem(PIN_KEY);
+        defaultPinHint.classList.remove('hidden');
+        pinInput.value = '1234';
+        pinError.classList.add('hidden');
+      };
+
+      document.getElementById('lockBtn').onclick = () => {
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('lockScreen').classList.remove('hidden');
+      };
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('w95-btn-active'));
+          btn.classList.add('w95-btn-active');
+          ['dashboard','alters','vault','logs'].forEach((t) => {
+            document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+          });
+        };
+      });
+
+      function setFront(alterId, noteText) {
+        const target = alters.find((a) => a.id === alterId);
+        if (!target) return;
+        alters = alters.map((a) => ({ ...a, status: a.id === alterId ? 'Fronting' : 'Standby' }));
+        logs.unshift({
+          id: 'log-' + Date.now(),
+          alterName: target.name,
+          timestamp: new Date().toLocaleString(),
+          note: (noteText || '').trim() || `Switched front to ${target.name}`,
+        });
+        saveData();
+        renderAll();
+      }
+
+      function renderDashboard() {
+        const active = alters.find((a) => a.status === 'Fronting') || alters[0];
+        const card = document.getElementById('activeFrontCard');
+        if (!active) {
+          card.innerHTML = '<p style="font-size:12px;">No alters yet. Click + New Alter to add one.</p>';
+          return;
+        }
+        card.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; border-bottom:1px solid #ccc; padding-bottom:10px; margin-bottom:12px; gap:8px;">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#666; font-weight:700;">Currently Fronting</div>
+              <div style="font-size:22px; font-weight:700; color:#000080;">${esc(active.name)}</div>
+              <div style="font-size:12px; color:#555;">${esc(active.role)}</div>
+            </div>
+            <button class="w95-btn" id="dashEditBtn">Edit Profile</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="box-best">
+              <div class="box-title-best">★ Best At</div>
+              <div class="chips">${active.bestAt.length ? active.bestAt.map((b) => `<span class="chip-best">${esc(b)}</span>`).join('') : '<span style="font-size:11px;color:#666;">None yet</span>'}</div>
+            </div>
+            <div class="box-summon">
+              <div class="box-title-summon">⚡ Summons</div>
+              <div class="chips">${active.summons.length ? active.summons.map((s) => `<span class="chip-summon">${esc(s)}</span>`).join('') : '<span style="font-size:11px;color:#666;">None yet</span>'}</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid #ccc; padding-top:10px;">
+            <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Quick Front Switch:</div>
+            <input id="quickNoteInput" type="text" class="w95-inset input" style="margin-bottom:8px;" placeholder="Optional status note for this front..." />
+            <div class="btn-group">
+              ${alters.map((a) => `<button class="w95-btn quick-switch-btn ${a.status === 'Fronting' ? 'w95-btn-active' : ''}" data-id="${esc(a.id)}">${a.status === 'Fronting' ? '● ' : ''}${esc(a.name)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('dashEditBtn').onclick = () => openAlterModal(active.id);
+        card.querySelectorAll('.quick-switch-btn').forEach((b) => {
+          b.onclick = () => setFront(b.dataset.id, document.getElementById('quickNoteInput').value);
+        });
+      }
+
+      function renderAlters() {
+        const q = (document.getElementById('alterSearch').value || '').trim().toLowerCase();
+        const filtered = alters.filter((a) => {
+          if (!q) return true;
+          return (
+            a.name.toLowerCase().includes(q) ||
+            a.role.toLowerCase().includes(q) ||
+            a.tags.some((t) => t.toLowerCase().includes(q)) ||
+            a.bestAt.some((b) => b.toLowerCase().includes(q)) ||
+            a.summons.some((s) => s.toLowerCase().includes(q))
+          );
+        });
+        document.getElementById('alterCountText').textContent = `Showing ${filtered.length} of ${alters.length}`;
+        const grid = document.getElementById('altersGrid');
+        grid.innerHTML = filtered.map((a) => `
+          <div class="w95-inset card">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="card-header">
+                <div>
+                  <div style="display:flex; align-items:center;">
+                    <h3 class="alter-name">${esc(a.name)}</h3>
+                    ${a.status === 'Fronting' ? '<span class="front-badge">Fronting</span>' : ''}
+                  </div>
+                  <p class="alter-role">${esc(a.role)}</p>
+                </div>
+                <div class="btn-group">
+                  <button class="w95-btn edit-alter-btn" data-id="${esc(a.id)}" style="padding:2px 7px; font-size:11px;">Edit</button>
+                  <button class="w95-btn del-alter-btn" data-id="${esc(a.id)}" style="padding:2px 7px; font-size:11px; color:#991b1b;">×</button>
+                </div>
+              </div>
+
+              <div class="box-best">
+                <div class="box-title-best">★ Best At</div>
+                <div class="chips">
+                  ${a.bestAt.map((item) => `<span class="chip-best">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="bestAt" data-val="${esc(item)}">×</button></span>`).join('')}
+                </div>
+                <form class="inline-form add-chip-form" data-id="${esc(a.id)}" data-field="bestAt">
+                  <input type="text" class="w95-inset input" style="padding:3px 6px; font-size:11px;" placeholder="Add skill..." />
+                  <button type="submit" class="w95-btn" style="padding:2px 7px; font-size:11px; font-weight:700;">+ Add</button>
+                </form>
+              </div>
+
+              <div class="box-summon">
+                <div class="box-title-summon">⚡ Summons</div>
+                <div class="chips">
+                  ${a.summons.map((item) => `<span class="chip-summon">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="summons" data-val="${esc(item)}">×</button></span>`).join('')}
+                </div>
+                <form class="inline-form add-chip-form" data-id="${esc(a.id)}" data-field="summons">
+                  <input type="text" class="w95-inset input" style="padding:3px 6px; font-size:11px;" placeholder="Add summon..." />
+                  <button type="submit" class="w95-btn" style="padding:2px 7px; font-size:11px; font-weight:700;">+ Add</button>
+                </form>
+              </div>
+
+              ${a.notes ? `<p class="notes">${esc(a.notes)}</p>` : ''}
+            </div>
+
+            <div style="border-top:1px solid #e5e7eb; padding-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">${a.tags.map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
+              <button class="w95-btn set-front-btn" data-id="${esc(a.id)}" style="font-weight:700; font-size:11px;">Set Fronting</button>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.edit-alter-btn').forEach((b) => b.onclick = () => openAlterModal(b.dataset.id));
+        grid.querySelectorAll('.del-alter-btn').forEach((b) => b.onclick = () => {
+          if (!confirm('Delete this alter profile?')) return;
+          alters = alters.filter((x) => x.id !== b.dataset.id);
+          saveData();
+          renderAll();
+        });
+        grid.querySelectorAll('.set-front-btn').forEach((b) => b.onclick = () => setFront(b.dataset.id, ''));
+        grid.querySelectorAll('.rm-chip-btn').forEach((b) => b.onclick = () => {
+          const alter = alters.find((x) => x.id === b.dataset.id);
+          if (!alter) return;
+          alter[b.dataset.field] = alter[b.dataset.field].filter((v) => v !== b.dataset.val);
+          saveData();
+          renderAll();
+        });
+        grid.querySelectorAll('.add-chip-form').forEach((form) => {
+          form.onsubmit = (e) => {
+            e.preventDefault();
+            const inp = form.querySelector('input');
+            const val = inp.value.trim();
+            if (!val) return;
+            const alter = alters.find((x) => x.id === form.dataset.id);
+            if (alter && !alter[form.dataset.field].includes(val)) {
+              alter[form.dataset.field].push(val);
+              saveData();
+              renderAll();
+            }
+          };
+        });
+      }
+
+      function renderVault() {
+        const q = (document.getElementById('vaultSearch').value || '').trim().toLowerCase();
+        const filtered = VAULT_FILES.filter((f) => !q || f.toLowerCase().includes(q));
+        document.getElementById('vaultList').innerHTML = filtered
+          .map((f) => `<div style="border-bottom:1px solid #e5e7eb; padding:4px 0;">📄 ${esc(f)}</div>`)
+          .join('');
+      }
+
+      function renderLogs() {
+        document.getElementById('logsList').innerHTML = logs
+          .map((l) => `
+            <div style="border-bottom:1px solid #ccc; padding:6px 0; font-size:12px;">
+              <div style="display:flex; justify-content:space-between; font-weight:700;">
+                <span style="color:#000080;">${esc(l.alterName)}</span>
+                <span style="color:#666; font-weight:400; font-size:11px;">${esc(l.timestamp)}</span>
+              </div>
+              <div style="margin-top:2px;">${esc(l.note)}</div>
+            </div>
+          `).join('');
+      }
+
+      function renderAll() {
+        document.getElementById('altersTabBtn').textContent = `Alters (${alters.length})`;
+        document.getElementById('logsTabBtn').textContent = `Front Log (${logs.length})`;
+        document.getElementById('statusCounts').textContent = `Alters: ${alters.length} | Logs: ${logs.length}`;
+        renderDashboard();
+        renderAlters();
+        renderVault();
+        renderLogs();
+      }
+
+      document.getElementById('alterSearch').oninput = renderAlters;
+      document.getElementById('vaultSearch').oninput = renderVault;
+
+      // Alter Modal
+      const alterModal = document.getElementById('alterModal');
+      function openAlterModal(id) {
+        editingId = id;
+        const a = id ? alters.find((x) => x.id === id) : { name: '', role: '', bestAt: [], summons: [], tags: [], notes: '' };
+        document.getElementById('alterModalTitle').textContent = id ? `Edit ${a.name}` : 'Create New Alter';
+        document.getElementById('fName').value = a.name;
+        document.getElementById('fRole').value = a.role;
+        document.getElementById('fBestAt').value = a.bestAt.join(', ');
+        document.getElementById('fSummons').value = a.summons.join(', ');
+        document.getElementById('fTags').value = a.tags.join(', ');
+        document.getElementById('fNotes').value = a.notes;
+        alterModal.classList.remove('hidden');
+      }
+      function closeAlterModal() { alterModal.classList.add('hidden'); }
+      document.getElementById('newAlterBtn').onclick = () => openAlterModal(null);
+      document.getElementById('closeAlterModalBtn').onclick = closeAlterModal;
+      document.getElementById('cancelAlterModalBtn').onclick = closeAlterModal;
+      document.getElementById('alterForm').onsubmit = (e) => {
+        e.preventDefault();
+        const parse = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
+        const data = {
+          id: editingId || 'alter-' + Date.now(),
+          name: document.getElementById('fName').value.trim(),
+          role: document.getElementById('fRole').value.trim(),
+          bestAt: parse(document.getElementById('fBestAt').value),
+          summons: parse(document.getElementById('fSummons').value),
+          tags: parse(document.getElementById('fTags').value),
+          notes: document.getElementById('fNotes').value.trim(),
+          status: editingId ? (alters.find((x) => x.id === editingId)?.status || 'Standby') : 'Standby',
+        };
+        if (editingId) {
+          alters = alters.map((x) => (x.id === editingId ? data : x));
+        } else {
+          alters.push(data);
+        }
+        saveData();
+        closeAlterModal();
+        renderAll();
+      };
+
+      // Change PIN Modal
+      const pinModal = document.getElementById('pinModal');
+      const changePinErr = document.getElementById('changePinErr');
+      document.getElementById('openPinModalBtn').onclick = () => {
+        changePinErr.classList.add('hidden');
+        document.getElementById('curPin').value = '';
+        document.getElementById('newPin').value = '';
+        document.getElementById('confPin').value = '';
+        pinModal.classList.remove('hidden');
+      };
+      const closePinModal = () => pinModal.classList.add('hidden');
+      document.getElementById('closePinModalBtn').onclick = closePinModal;
+      document.getElementById('cancelPinModalBtn').onclick = closePinModal;
+      document.getElementById('changePinForm').onsubmit = (e) => {
+        e.preventDefault();
+        const cur = document.getElementById('curPin').value.trim();
+        const nw = document.getElementById('newPin').value.trim();
+        const cf = document.getElementById('confPin').value.trim();
+        const expected = safeGetItem(PIN_KEY) || simpleHash(DEFAULT_PIN);
+        if (simpleHash(cur) !== expected) {
+          changePinErr.textContent = 'Current PIN is incorrect.';
+          changePinErr.classList.remove('hidden');
+          return;
+        }
+        if (nw.length < 4) {
+          changePinErr.textContent = 'New PIN must be at least 4 characters.';
+          changePinErr.classList.remove('hidden');
+          return;
+        }
+        if (nw !== cf) {
+          changePinErr.textContent = 'New PINs do not match.';
+          changePinErr.classList.remove('hidden');
+          return;
+        }
+        safeSetItem(PIN_KEY, simpleHash(nw));
+        defaultPinHint.classList.add('hidden');
+        closePinModal();
+      };
+
+      // Exports
+      function downloadFile(name, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      document.getElementById('exportJsonBtn').onclick = () =>
+        downloadFile('osynthesia-backup.json', JSON.stringify({ alters, logs }, null, 2), 'application/json');
+
+      document.getElementById('exportMdBtn').onclick = () => {
+        const md = alters.map((a) =>
+`---
+name: "${a.name}"
+role: "${a.role}"
+status: "${a.status}"
+tags: [${a.tags.map((t) => `"${t}"`).join(', ')}]
+best_at: [${a.bestAt.map((b) => `"${b}"`).join(', ')}]
+summons: [${a.summons.map((s) => `"${s}"`).join(', ')}]
+---
+
+# ${a.name}
+
+**Role:** ${a.role}
+
+## Best At
+${a.bestAt.map((b) => `- ${b}`).join('\n') || '- (none)'}
+
+## Summons
+${a.summons.map((s) => `- ${s}`).join('\n') || '- (none)'}
+
+## Notes
+${a.notes || ''}
+`).join('\n---\n\n');
+        downloadFile('osynthesia-alters.md', md, 'text/markdown');
+      };
+    })();
+  </script>
+</body>
+</html>
