@@ -220,7 +220,20 @@
       <!-- ALTERS -->
       <div id="tab-alters" class="hidden">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <input id="alterSearch" type="text" class="w95-inset input" style="max-width: 400px;" placeholder="Search by name, Best At, role, summons, tag, or notes..." />
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1; min-width: 240px;">
+            <select id="alterSearchField" class="w95-inset input" style="width: auto; max-width: 140px; font-weight: 600;">
+              <option value="all">All fields</option>
+              <option value="name">Name</option>
+              <option value="bestAt">Best At</option>
+              <option value="role">Role</option>
+              <option value="summons">Summons</option>
+              <option value="tags">Tags</option>
+              <option value="notes">Notes</option>
+              <option value="status">Status</option>
+            </select>
+            <input id="alterSearch" type="text" class="w95-inset input" style="flex: 1; min-width: 180px; max-width: 360px;" placeholder="Search alters..." />
+            <button type="button" id="clearSearchBtn" class="w95-btn" style="padding: 4px 8px; font-size: 11px;">Clear</button>
+          </div>
           <span id="alterCountText" style="font-size: 12px; color: #333;"></span>
         </div>
         <div id="altersGrid" class="grid-2"></div>
@@ -623,51 +636,36 @@
         });
       }
 
-      function matchesQuery(a, q) {
-        if (!q) return true;
-        const terms = q.split(/\s+/).filter(Boolean);
-        const nameStr = (a.name || '').toLowerCase();
-        const bestAtStr = (Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '').toLowerCase();
-        const restStr = [
+      function getFieldText(a, field) {
+        if (field === 'name') return (a.name || '').toLowerCase();
+        if (field === 'bestAt') return (Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '').toLowerCase();
+        if (field === 'role') return (a.role || '').toLowerCase();
+        if (field === 'summons') return (Array.isArray(a.summons) ? a.summons.join(' ') : '').toLowerCase();
+        if (field === 'tags') return (Array.isArray(a.tags) ? a.tags.join(' ') : '').toLowerCase();
+        if (field === 'notes') return (a.notes || '').toLowerCase();
+        if (field === 'status') return (a.status || '').toLowerCase();
+        return [
+          a.name || '',
           a.role || '',
           a.status || '',
           a.notes || '',
+          Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '',
           Array.isArray(a.tags) ? a.tags.join(' ') : '',
           Array.isArray(a.summons) ? a.summons.join(' ') : '',
         ].join(' ').toLowerCase();
+      }
 
-        return terms.every((term) => {
-          if (term.startsWith('best:') || term.startsWith('bestat:')) {
-            const val = term.replace(/^(best:|bestat:)/, '');
-            return !val || bestAtStr.includes(val);
-          }
-          if (term.startsWith('name:')) {
-            const val = term.replace(/^name:/, '');
-            return !val || nameStr.includes(val);
-          }
-          if (term.startsWith('summon:') || term.startsWith('summons:')) {
-            const val = term.replace(/^(summon:|summons:)/, '');
-            return !val || (Array.isArray(a.summons) ? a.summons.join(' ').toLowerCase().includes(val) : false);
-          }
-          if (term.startsWith('tag:') || term.startsWith('tags:')) {
-            const val = term.replace(/^(tag:|tags:)/, '');
-            return !val || (Array.isArray(a.tags) ? a.tags.join(' ').toLowerCase().includes(val) : false);
-          }
-          if (term.startsWith('role:')) {
-            const val = term.replace(/^role:/, '');
-            return !val || (a.role || '').toLowerCase().includes(val);
-          }
-          if (term.startsWith('note:') || term.startsWith('notes:')) {
-            const val = term.replace(/^(note:|notes:)/, '');
-            return !val || (a.notes || '').toLowerCase().includes(val);
-          }
-          return nameStr.includes(term) || bestAtStr.includes(term) || restStr.includes(term);
-        });
+      function matchesQuery(a, q, field) {
+        if (!q) return true;
+        const terms = q.split(/\s+/).filter(Boolean);
+        const haystack = getFieldText(a, field || 'all');
+        return terms.every((term) => haystack.includes(term));
       }
 
       function renderAlters() {
         const q = (document.getElementById('alterSearch').value || '').trim().toLowerCase();
-        const filtered = alters.filter((a) => matchesQuery(a, q));
+        const field = (document.getElementById('alterSearchField')?.value) || 'all';
+        const filtered = alters.filter((a) => matchesQuery(a, q, field));
         document.getElementById('alterCountText').textContent = `Showing ${filtered.length} of ${alters.length}`;
         const grid = document.getElementById('altersGrid');
         if (!filtered.length) {
@@ -782,6 +780,12 @@
       }
 
       document.getElementById('alterSearch').oninput = renderAlters;
+      document.getElementById('alterSearchField').onchange = renderAlters;
+      document.getElementById('clearSearchBtn').onclick = () => {
+        document.getElementById('alterSearch').value = '';
+        document.getElementById('alterSearchField').value = 'all';
+        renderAlters();
+      };
 
       // Alter Modal
       const alterModal = document.getElementById('alterModal');
