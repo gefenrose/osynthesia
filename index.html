@@ -220,7 +220,7 @@
       <!-- ALTERS -->
       <div id="tab-alters" class="hidden">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <input id="alterSearch" type="text" class="w95-inset input" style="max-width: 400px;" placeholder="Search alters by name, role, tag, Best At, or Summons..." />
+          <input id="alterSearch" type="text" class="w95-inset input" style="max-width: 400px;" placeholder="Search by name, Best At, role, summons, tag, or notes..." />
           <span id="alterCountText" style="font-size: 12px; color: #333;"></span>
         </div>
         <div id="altersGrid" class="grid-2"></div>
@@ -623,18 +623,51 @@
         });
       }
 
+      function matchesQuery(a, q) {
+        if (!q) return true;
+        const terms = q.split(/\s+/).filter(Boolean);
+        const nameStr = (a.name || '').toLowerCase();
+        const bestAtStr = (Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '').toLowerCase();
+        const restStr = [
+          a.role || '',
+          a.status || '',
+          a.notes || '',
+          Array.isArray(a.tags) ? a.tags.join(' ') : '',
+          Array.isArray(a.summons) ? a.summons.join(' ') : '',
+        ].join(' ').toLowerCase();
+
+        return terms.every((term) => {
+          if (term.startsWith('best:') || term.startsWith('bestat:')) {
+            const val = term.replace(/^(best:|bestat:)/, '');
+            return !val || bestAtStr.includes(val);
+          }
+          if (term.startsWith('name:')) {
+            const val = term.replace(/^name:/, '');
+            return !val || nameStr.includes(val);
+          }
+          if (term.startsWith('summon:') || term.startsWith('summons:')) {
+            const val = term.replace(/^(summon:|summons:)/, '');
+            return !val || (Array.isArray(a.summons) ? a.summons.join(' ').toLowerCase().includes(val) : false);
+          }
+          if (term.startsWith('tag:') || term.startsWith('tags:')) {
+            const val = term.replace(/^(tag:|tags:)/, '');
+            return !val || (Array.isArray(a.tags) ? a.tags.join(' ').toLowerCase().includes(val) : false);
+          }
+          if (term.startsWith('role:')) {
+            const val = term.replace(/^role:/, '');
+            return !val || (a.role || '').toLowerCase().includes(val);
+          }
+          if (term.startsWith('note:') || term.startsWith('notes:')) {
+            const val = term.replace(/^(note:|notes:)/, '');
+            return !val || (a.notes || '').toLowerCase().includes(val);
+          }
+          return nameStr.includes(term) || bestAtStr.includes(term) || restStr.includes(term);
+        });
+      }
+
       function renderAlters() {
         const q = (document.getElementById('alterSearch').value || '').trim().toLowerCase();
-        const filtered = alters.filter((a) => {
-          if (!q) return true;
-          return (
-            a.name.toLowerCase().includes(q) ||
-            a.role.toLowerCase().includes(q) ||
-            a.tags.some((t) => t.toLowerCase().includes(q)) ||
-            a.bestAt.some((b) => b.toLowerCase().includes(q)) ||
-            a.summons.some((s) => s.toLowerCase().includes(q))
-          );
-        });
+        const filtered = alters.filter((a) => matchesQuery(a, q));
         document.getElementById('alterCountText').textContent = `Showing ${filtered.length} of ${alters.length}`;
         const grid = document.getElementById('altersGrid');
         if (!filtered.length) {
