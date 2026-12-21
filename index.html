@@ -219,7 +219,7 @@
       </div>
       <div class="btn-group">
         <button id="newAlterBtn" class="w95-btn" style="font-weight: 700;">+ New Alter</button>
-        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+        <input id="importFileInput" type="file" accept=".json,application/json,.md,text/markdown" class="hidden" />
       </div>
     </div>
 
@@ -381,7 +381,7 @@
         <div>
           <div class="icon-btn" style="font-weight: 700; margin-bottom: 6px; color: #000080;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Local Backup &amp; Export</div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
-            <button type="button" id="importJsonBtn" class="w95-btn icon-btn-block" style="padding: 6px 10px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Import JSON Backup</button>
+            <button type="button" id="importJsonBtn" class="w95-btn icon-btn-block" style="padding: 6px 10px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Import JSON / Markdown</button>
             <button type="button" id="exportJsonBtn" class="w95-btn icon-btn-block" style="padding: 6px 10px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Export JSON Backup</button>
             <button type="button" id="exportMdBtn" class="w95-btn icon-btn-block" style="padding: 6px 10px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Export Markdown (.MD)</button>
           </div>
@@ -571,7 +571,7 @@
 
       async function pushToCloud(silent) {
         const syncEl = document.getElementById('syncStatus');
-        if (syncEl) syncEl.textContent = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Syncing Cloud...</span>';
+        if (syncEl) syncEl.innerHTML = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Syncing Cloud...</span>';
         try {
           const token = await ensureValidIdToken();
           const url = getUserBackupUrl(token);
@@ -588,12 +588,12 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           cloudCfg.lastBackup = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           persistCloudCfg();
-          if (syncEl) syncEl.textContent = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Cloud Synced</span>';
+          if (syncEl) syncEl.innerHTML = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Cloud Synced</span>';
           updateCloudBadge();
           if (!silent) showCloudMsg('Backup uploaded to Firebase successfully.', false);
           return true;
         } catch (e) {
-          if (syncEl) syncEl.textContent = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Saved Locally</span>';
+          if (syncEl) syncEl.innerHTML = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Saved Locally</span>';
           if (!silent) showCloudMsg('Cloud backup failed: ' + e.message, true);
           return false;
         }
@@ -617,7 +617,7 @@
           persistCloudCfg();
           renderAll();
           const syncEl = document.getElementById('syncStatus');
-          if (syncEl) syncEl.textContent = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Cloud Synced</span>';
+          if (syncEl) syncEl.innerHTML = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Cloud Synced</span>';
           showCloudMsg('Restored from Firebase successfully.', false);
         } catch (e) {
           showCloudMsg('Cloud restore failed: ' + e.message, true);
@@ -628,7 +628,7 @@
         const syncEl = document.getElementById('syncStatus');
         const persisted = safeSetItem(STORAGE_KEY, JSON.stringify({ alters, logs }));
         if (syncEl) {
-          syncEl.textContent = persisted ? '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Saved Locally</span>' : '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Session Memory</span>';
+          syncEl.innerHTML = persisted ? '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Saved Locally</span>' : '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Session Memory</span>';
         }
         if (cloudCfg.dbUrl && cloudCfg.idToken && cloudCfg.autoSync) {
           pushToCloud(true);
@@ -1106,20 +1106,128 @@
       document.getElementById('importJsonBtn').onclick = () =>
         document.getElementById('importFileInput').click();
 
+      function parseListField(val) {
+        if (Array.isArray(val)) return val.map((x) => String(x).trim()).filter(Boolean);
+        if (typeof val === 'string') {
+          return val.replace(/^\[|\]$/g, '').split(',').map((x) => x.replace(/^["']|["']$/g, '').trim()).filter(Boolean);
+        }
+        return [];
+      }
+
+      function parseMarkdownAlters(mdText, fallbackTitle) {
+        const blocks = mdText.split(/^---\s*$/m).map((s) => s.trim()).filter(Boolean);
+        const imported = [];
+        for (let i = 0; i < blocks.length; i++) {
+          const block = blocks[i];
+          const lines = block.split(/\r?\n/);
+          const meta = {};
+          const bodyLines = [];
+          let inFrontmatter = false;
+
+          for (const line of lines) {
+            const fmMatch = line.match(/^([a-zA-Z0-9_]+)\s*:\s*(.*)$/);
+            if (fmMatch && !line.startsWith('#')) {
+              inFrontmatter = true;
+              meta[fmMatch[1].toLowerCase()] = fmMatch[2].trim();
+            } else {
+              bodyLines.push(line);
+            }
+          }
+
+          const bodyText = bodyLines.join('\n').trim();
+          const h1Match = bodyText.match(/^#\s+(.+)$/m);
+          const roleMatch = bodyText.match(/\*\*Role:\*\*\s*(.+)$/mi);
+          const bestAtSection = bodyText.match(/##\s*Best At\s*\n([\s\S]*?)(?=\n##\s|$)/i);
+          const summonsSection = bodyText.match(/##\s*Summons\s*\n([\s\S]*?)(?=\n##\s|$)/i);
+          const notesSection = bodyText.match(/##\s*Notes\s*\n([\s\S]*?)(?=\n##\s|$)/i);
+
+          const cleanVal = (v) => (v || '').replace(/^["']|["']$/g, '').trim();
+          const extractBullets = (sec) => {
+            if (!sec || !sec[1]) return [];
+            return sec[1]
+              .split(/\r?\n/)
+              .map((l) => l.replace(/^[-*+]\s+/, '').trim())
+              .filter((x) => x && x.toLowerCase() !== '(none)');
+          };
+
+          const name = cleanVal(meta.name) || (h1Match ? h1Match[1].trim() : '') || (imported.length === 0 ? fallbackTitle : '');
+          if (!name) continue;
+
+          const bestAt = meta.best_at ? parseListField(meta.best_at) : extractBullets(bestAtSection);
+          const summons = meta.summons ? parseListField(meta.summons) : extractBullets(summonsSection);
+          const inlineTags = (bodyText.match(/#[a-zA-Z0-9_-]+/g) || []).map((t) => t.slice(1));
+          const tags = meta.tags ? parseListField(meta.tags) : Array.from(new Set(inlineTags));
+          const role = cleanVal(meta.role) || (roleMatch ? roleMatch[1].trim() : '');
+          const notes = notesSection
+            ? notesSection[1].trim()
+            : bodyText
+                .replace(/^#\s+.+$/m, '')
+                .replace(/\*\*Role:\*\*.+$/mi, '')
+                .replace(/#[a-zA-Z0-9_-]+/g, '')
+                .trim();
+
+          const statusRaw = cleanVal(meta.status);
+          const status = statusRaw === 'Fronting' ? 'Fronting' : 'Standby';
+
+          imported.push({
+            id: 'alter-' + Date.now() + '-' + i,
+            name,
+            role,
+            bestAt,
+            summons,
+            tags,
+            notes,
+            status,
+          });
+        }
+        return imported;
+      }
+
       document.getElementById('importFileInput').onchange = (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (Array.isArray(parsed.alters)) alters = parsed.alters;
-            if (Array.isArray(parsed.logs)) logs = parsed.logs;
-            saveData();
-            renderAll();
-          } catch (err) {
-            alert('Invalid JSON backup file.');
+          const text = String(reader.result || '');
+          const isMd = file.name.toLowerCase().endsWith('.md') || (!text.trim().startsWith('{') && !text.trim().startsWith('['));
+          if (!isMd) {
+            try {
+              const parsed = JSON.parse(text);
+              if (Array.isArray(parsed.alters)) alters = parsed.alters;
+              if (Array.isArray(parsed.logs)) logs = parsed.logs;
+              saveData();
+              renderAll();
+              return;
+            } catch (err) {
+              alert('Invalid JSON backup file.');
+              return;
+            }
           }
+
+          const baseName = file.name.replace(/\.md$/i, '').replace(/[-_]+/g, ' ').trim() || 'Imported Note';
+          const parsedAlters = parseMarkdownAlters(text, baseName);
+          if (!parsedAlters.length) {
+            alert('Could not find any alter entries in that Markdown file.');
+            return;
+          }
+
+          const existingNames = new Set(alters.map((a) => a.name.toLowerCase()));
+          parsedAlters.forEach((item) => {
+            if (!existingNames.has(item.name.toLowerCase())) {
+              alters.push(item);
+              existingNames.add(item.name.toLowerCase());
+            } else {
+              const idx = alters.findIndex((a) => a.name.toLowerCase() === item.name.toLowerCase());
+              if (idx !== -1) {
+                alters[idx] = { ...alters[idx], ...item, id: alters[idx].id };
+              }
+            }
+          });
+          if (!alters.some((a) => a.status === 'Fronting') && alters.length > 0) {
+            alters[0].status = 'Fronting';
+          }
+          saveData();
+          renderAll();
         };
         reader.readAsText(file);
         e.target.value = '';
