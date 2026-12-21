@@ -185,8 +185,7 @@
       <span>🗂️ Osynthesia Tracker</span>
       <div class="btn-group">
         <span id="syncStatus" class="badge-sync">● Saved Locally</span>
-        <button id="openCloudModalBtn" class="w95-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;">☁️ Cloud</button>
-        <button id="openPinModalBtn" class="w95-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;">🔑 PIN</button>
+        <button id="openSettingsModalBtn" class="w95-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;">⚙️ Settings</button>
         <button id="lockBtn" class="w95-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;">🔒 Lock</button>
       </div>
     </div>
@@ -199,10 +198,7 @@
       </div>
       <div class="btn-group">
         <button id="newAlterBtn" class="w95-btn" style="font-weight: 700;">+ New Alter</button>
-        <button id="importJsonBtn" class="w95-btn">Import JSON</button>
         <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
-        <button id="exportMdBtn" class="w95-btn">Export .MD</button>
-        <button id="exportJsonBtn" class="w95-btn">Export JSON</button>
       </div>
     </div>
 
@@ -325,6 +321,40 @@
           <button type="submit" class="w95-btn" style="font-weight: 700;">Save PIN</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="w95-window modal-box" style="max-width: 380px;">
+      <div class="w95-titlebar">
+        <span>⚙️ Settings</span>
+        <button id="closeSettingsModalBtn" class="w95-btn" style="padding: 1px 6px;">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="border-bottom: 1px solid #999; padding-bottom: 10px;">
+          <div style="font-weight: 700; margin-bottom: 6px; color: #000080;">☁️ Cloud Backup (Firebase)</div>
+          <button type="button" id="settingsCloudBtn" class="w95-btn" style="width: 100%; text-align: left; padding: 6px 10px; font-weight: 600;">Configure Firebase / Sync Now...</button>
+        </div>
+
+        <div style="border-bottom: 1px solid #999; padding-bottom: 10px;">
+          <div style="font-weight: 700; margin-bottom: 6px; color: #000080;">🔑 Security</div>
+          <button type="button" id="settingsPinBtn" class="w95-btn" style="width: 100%; text-align: left; padding: 6px 10px; font-weight: 600;">Change PIN...</button>
+        </div>
+
+        <div>
+          <div style="font-weight: 700; margin-bottom: 6px; color: #000080;">💾 Local Backup &amp; Export</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <button type="button" id="importJsonBtn" class="w95-btn" style="text-align: left; padding: 6px 10px;">⬇ Import JSON Backup</button>
+            <button type="button" id="exportJsonBtn" class="w95-btn" style="text-align: left; padding: 6px 10px;">⬆ Export JSON Backup</button>
+            <button type="button" id="exportMdBtn" class="w95-btn" style="text-align: left; padding: 6px 10px;">📄 Export Markdown (.MD)</button>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; padding-top: 4px;">
+          <button type="button" id="cancelSettingsModalBtn" class="w95-btn">Close</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -838,7 +868,16 @@
         cloudModal.classList.remove('hidden');
       }
       const closeCloudModal = () => cloudModal.classList.add('hidden');
-      document.getElementById('openCloudModalBtn').onclick = openCloudModal;
+      const settingsModal = document.getElementById('settingsModal');
+      const openSettingsModal = () => settingsModal.classList.remove('hidden');
+      const closeSettingsModal = () => settingsModal.classList.add('hidden');
+      document.getElementById('openSettingsModalBtn').onclick = openSettingsModal;
+      document.getElementById('closeSettingsModalBtn').onclick = closeSettingsModal;
+      document.getElementById('cancelSettingsModalBtn').onclick = closeSettingsModal;
+      document.getElementById('settingsCloudBtn').onclick = () => {
+        closeSettingsModal();
+        openCloudModal();
+      };
       document.getElementById('closeCloudModalBtn').onclick = closeCloudModal;
       document.getElementById('cancelCloudModalBtn').onclick = closeCloudModal;
 
@@ -864,7 +903,8 @@
       // Change PIN Modal
       const pinModal = document.getElementById('pinModal');
       const changePinErr = document.getElementById('changePinErr');
-      document.getElementById('openPinModalBtn').onclick = () => {
+      document.getElementById('settingsPinBtn').onclick = () => {
+        closeSettingsModal();
         changePinErr.classList.add('hidden');
         document.getElementById('curPin').value = '';
         document.getElementById('newPin').value = '';
