@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Osynthesia Tracker</title>
   <!-- Retro W95 App Icons (PNG for iPhone/Android Home Screen + Favicon) -->
-  <link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADX0lEQVR4nO3d3W3jRhhAUTJIOkkhTGdKZVEh6SQPzosNLJLV/1Cze3nOm2DLJMGLzyPSstbldPpYIOKX2TsAIwmaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpPz69i2eTm/fJJO98Zy/P+hPHx8+CaNuXde3b3PKkkPM7MUampRpS44v6/rn7F1guNN/Ht54PJAJTYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFKm/6OZ83mbvQsMtm3ztj096LLtypk9n89v248jEfRg1yK+9H3iHscaeqB7Yx71PP5P0IO8GqWox7DkeNHIEL9+liXI80xoUgT9gr2WCZYfz7PkeNK90X1v+XDPc7dts/R4gqB3ci3Gr6+ZxONZcjzhVoj3TtZb3yf4xwl6sEeXCZYVYwmaFEE/aI+/z7j2PMuOxwiaFFc5Po2YhLOvS1uPm9DLsnR+rVeO4xWHD7oWQe14HnXooKsnv3pc9zhs0PWTXj++S7wo/MY/f/0+exee9tsff8/ehR/CYSc0TYImRdCkCJoUQZMiaFIETYqgSRE0Ke4U7ux7d/B+5juSPzoTekeXbke7Tb0fQe/kVrSi3oegd3BvrKIeT9CDPRqpqMcSNCmCJkXQpAiaFEEP9uhNEzdZxhL0Du6NVMzjCXont2IV8z4EvaNL0Yp5P4ImRdCkCJoUQZMiaFIETYqgSfGewp255vxeJjQpgiZF0KQImhRBkyJoUly2+4Z/KfDzO+yErn+McP34Ljls0MvSPenV47rHoYNelt7Jrx3Pow4f9LJ0Iqgcxyu8KPwkhgYTmhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImpTp71jZtm32LhBiQpMyZUKv6zpjsxyACU3K+yf06XT9MbzAhCZF0KQImpTp16GtoRnJhCZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBk/Ivnd1/0JYAeRwAAAAASUVORK5CYII=" />
+  <link id="appFavicon" rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADX0lEQVR4nO3d3W3jRhhAUTJIOkkhTGdKZVEh6SQPzosNLJLV/1Cze3nOm2DLJMGLzyPSstbldPpYIOKX2TsAIwmaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpPz69i2eTm/fJJO98Zy/P+hPHx8+CaNuXde3b3PKkkPM7MUampRpS44v6/rn7F1guNN/Ht54PJAJTYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFKm/6OZ83mbvQsMtm3ztj096LLtypk9n89v248jEfRg1yK+9H3iHscaeqB7Yx71PP5P0IO8GqWox7DkeNHIEL9+liXI80xoUgT9gr2WCZYfz7PkeNK90X1v+XDPc7dts/R4gqB3ci3Gr6+ZxONZcjzhVoj3TtZb3yf4xwl6sEeXCZYVYwmaFEE/aI+/z7j2PMuOxwiaFFc5Po2YhLOvS1uPm9DLsnR+rVeO4xWHD7oWQe14HnXooKsnv3pc9zhs0PWTXj++S7wo/MY/f/0+exee9tsff8/ehR/CYSc0TYImRdCkCJoUQZMiaFIETYqgSRE0Ke4U7ux7d/B+5juSPzoTekeXbke7Tb0fQe/kVrSi3oegd3BvrKIeT9CDPRqpqMcSNCmCJkXQpAiaFEEP9uhNEzdZxhL0Du6NVMzjCXont2IV8z4EvaNL0Yp5P4ImRdCkCJoUQZMiaFIETYqgSfGewp255vxeJjQpgiZF0KQImhRBkyJoUly2+4Z/KfDzO+yErn+McP34Ljls0MvSPenV47rHoYNelt7Jrx3Pow4f9LJ0Iqgcxyu8KPwkhgYTmhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImpTp71jZtm32LhBiQpMyZUKv6zpjsxyACU3K+yf06XT9MbzAhCZF0KQImpTp16GtoRnJhCZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBk/Ivnd1/0JYAeRwAAAAASUVORK5CYII=" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADX0lEQVR4nO3d3W3jRhhAUTJIOkkhTGdKZVEh6SQPzosNLJLV/1Cze3nOm2DLJMGLzyPSstbldPpYIOKX2TsAIwmaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpPz69i2eTm/fJJO98Zy/P+hPHx8+CaNuXde3b3PKkkPM7MUampRpS44v6/rn7F1guNN/Ht54PJAJTYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFKm/6OZ83mbvQsMtm3ztj096LLtypk9n89v248jEfRg1yK+9H3iHscaeqB7Yx71PP5P0IO8GqWox7DkeNHIEL9+liXI80xoUgT9gr2WCZYfz7PkeNK90X1v+XDPc7dts/R4gqB3ci3Gr6+ZxONZcjzhVoj3TtZb3yf4xwl6sEeXCZYVYwmaFEE/aI+/z7j2PMuOxwiaFFc5Po2YhLOvS1uPm9DLsnR+rVeO4xWHD7oWQe14HnXooKsnv3pc9zhs0PWTXj++S7wo/MY/f/0+exee9tsff8/ehR/CYSc0TYImRdCkCJoUQZMiaFIETYqgSRE0Ke4U7ux7d/B+5juSPzoTekeXbke7Tb0fQe/kVrSi3oegd3BvrKIeT9CDPRqpqMcSNCmCJkXQpAiaFEEP9uhNEzdZxhL0Du6NVMzjCXont2IV8z4EvaNL0Yp5P4ImRdCkCJoUQZMiaFIETYqgSfGewp255vxeJjQpgiZF0KQImhRBkyJoUly2+4Z/KfDzO+yErn+McP34Ljls0MvSPenV47rHoYNelt7Jrx3Pow4f9LJ0Iqgcxyu8KPwkhgYTmhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImpTp71jZtm32LhBiQpMyZUKv6zpjsxyACU3K+yf06XT9MbzAhCZF0KQImpTp16GtoRnJhCZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBk/Ivnd1/0JYAeRwAAAAASUVORK5CYII=" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Osynthesia" />
-  <meta name="theme-color" content="#008080" />
+  <meta id="appThemeColor" name="theme-color" content="#008080" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -423,6 +423,93 @@
       background-color: #f8faf9;
       color: #18221d;
     }
+
+    body[data-theme="xp"] {
+      background: linear-gradient(180deg, #3a6ea5 0%, #5ea4e6 55%, #73a93d 56%, #4e8c26 100%);
+      color: #000000;
+      font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+    }
+    body[data-theme="xp"] .w95-window {
+      background-color: #ece9d8;
+      border: 3px solid #0054e3;
+      border-top-width: 2px;
+      border-radius: 8px 8px 4px 4px;
+      box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.45);
+      color: #000000;
+      overflow: hidden;
+    }
+    body[data-theme="xp"] .w95-inset {
+      background-color: #ffffff;
+      border: 1px solid #7f9db9;
+      border-radius: 3px;
+      color: #000000;
+    }
+    body[data-theme="xp"] .w95-titlebar {
+      background: linear-gradient(180deg, #0058ee 0%, #3593ff 8%, #288eff 28%, #127dff 88%, #036bff 95%, #0050db 100%);
+      color: #ffffff;
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid #003ca5;
+    }
+    body[data-theme="xp"] .w95-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d6d0c4 100%);
+      border: 1px solid #003c74;
+      border-radius: 3px;
+      color: #000000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+    body[data-theme="xp"] .w95-btn:active {
+      background: linear-gradient(180deg, #d6d0c4 0%, #ece9d8 100%);
+      border-color: #003c74;
+    }
+    body[data-theme="xp"] .w95-btn-active {
+      background: linear-gradient(180deg, #d9e8fb 0%, #b5d1f6 100%);
+      border: 1px solid #003c74;
+      font-weight: 700;
+    }
+    body[data-theme="xp"] .alter-name {
+      color: #003399;
+    }
+    body[data-theme="xp"] .alter-role,
+    body[data-theme="xp"] .notes,
+    body[data-theme="xp"] .stat-label {
+      color: #444444;
+    }
+    body[data-theme="xp"] .box-best {
+      background: #eef7e6;
+      border-color: #5ea332;
+      border-radius: 4px;
+    }
+    body[data-theme="xp"] .box-title-best {
+      color: #2f6b12;
+    }
+    body[data-theme="xp"] .chip-best {
+      background: #d8ecc9;
+      border-color: #4e8c26;
+      color: #1f4d08;
+      border-radius: 3px;
+    }
+    body[data-theme="xp"] .box-summon {
+      background: #fff8e6;
+      border-color: #e5a93c;
+      border-radius: 4px;
+    }
+    body[data-theme="xp"] .box-title-summon {
+      color: #7d4e00;
+    }
+    body[data-theme="xp"] .chip-summon {
+      background: #ffedc2;
+      border-color: #d48c1c;
+      color: #5e3a00;
+      border-radius: 3px;
+    }
+    body[data-theme="xp"] .input {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    body[data-theme="xp"] .front-badge {
+      background: #3a8b24;
+      border-radius: 3px;
+    }
   </style>
 </head>
 <body>
@@ -435,7 +522,7 @@
         <span>W95</span>
       </div>
       <div class="lock-body">
-        <div style="color:#000080; margin-bottom: 8px;"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
+        <div id="lockHeroIcon" style="color:#000080; margin-bottom: 8px;"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
         <div style="font-weight: 700; color: #000080; font-size: 14px;">Osynthesia Tracker is Locked</div>
         <div style="font-size: 11px; color: #444; margin: 4px 0 12px;">Enter your PIN to access Osynthesia.</div>
         <form id="unlockForm">
@@ -457,7 +544,7 @@
   <!-- MAIN APP -->
   <div id="mainApp" class="container w95-window hidden">
     <div class="w95-titlebar">
-      <span class="icon-btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 6h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg> Osynthesia Tracker</span>
+      <span class="icon-btn"><span id="titlebarIcon" style="display:inline-flex;align-items:center;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 6h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg></span> Osynthesia Tracker</span>
       <div class="btn-group">
         <span id="syncStatus" class="badge-sync"><span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Saved Locally</span></span>
         <button id="openSettingsModalBtn" class="w95-btn icon-btn" style="padding: 2px 8px; font-size: 11px; font-weight: 700;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2 2-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21h-2.8v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-2-2 .06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3v-2.8h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06 2-2 .06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3h2.8v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06 2 2-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21v2.8h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings</button>
@@ -657,6 +744,7 @@
             <option value="amber">Amber CRT</option>
             <option value="beige">Warm Beige</option>
             <option value="grove">Silver Grove (Pagan)</option>
+            <option value="xp">Windows XP (Luna)</option>
           </select>
         </div>
 
@@ -700,15 +788,96 @@
         amber: 'Amber CRT',
         beige: 'Warm Beige',
         grove: 'Silver Grove (Pagan)',
+        xp: 'Windows XP (Luna)',
       };
+      const THEME_ICONS = {
+        w95: {
+          color: '#008080',
+          bg: '#008080',
+          fg: '#ffffff',
+          inner: '<path d="M3 6h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/>',
+        },
+        dark: {
+          color: '#0f172a',
+          bg: '#0f172a',
+          fg: '#38bdf8',
+          inner: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        },
+        vaporwave: {
+          color: '#7597de',
+          bg: '#2b1055',
+          fg: '#ff71ce',
+          inner: '<circle cx="12" cy="12" r="5"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4" y1="16" x2="20" y2="16"/>',
+        },
+        sakura: {
+          color: '#fb7185',
+          bg: '#fff1f2',
+          fg: '#be123c',
+          inner: '<circle cx="12" cy="12" r="2.5"/><path d="M12 3c2 2 2 5 0 6-2-1-2-4 0-6z"/><path d="M21 12c-2 2-5 2-6 0 1-2 4-2 6 0z"/><path d="M12 21c-2-2-2-5 0-6 2 1 2 4 0 6z"/><path d="M3 12c2-2 5-2 6 0-1 2-4 2-6 0z"/>',
+        },
+        amber: {
+          color: '#b45309',
+          bg: '#1a1200',
+          fg: '#fbbf24',
+          inner: '<rect x="3" y="4" width="18" height="16" rx="1"/><polyline points="7 10 10 12 7 14"/><line x1="12" y1="14" x2="17" y2="14"/>',
+        },
+        beige: {
+          color: '#c89d46',
+          bg: '#f5f0e6',
+          fg: '#6b4f35',
+          inner: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+        },
+        grove: {
+          color: '#243b32',
+          bg: '#1b2822',
+          fg: '#c8e3d4',
+          inner: '<path d="M12 3a7 7 0 0 0 7 7 9 9 0 1 1-7-7z"/><circle cx="17" cy="6" r="1.2"/>',
+        },
+        xp: {
+          color: '#0054e3',
+          bg: '#0054e3',
+          fg: '#ffffff',
+          inner: '<path d="M3 5l8-1.5v7.5H3V5z"/><path d="M13 3.2L21 2v9h-8V3.2z"/><path d="M3 13h8v7.5L3 19v-6z"/><path d="M13 13h8v9l-8-1.2V13z"/>',
+        },
+      };
+
+      function buildThemeFavicon(meta) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">`
+          + `<rect width="64" height="64" rx="12" fill="${meta.bg}"/>`
+          + `<g transform="translate(12,12) scale(1.67)" fill="none" stroke="${meta.fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${meta.inner}</g>`
+          + `</svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
       function applyTheme(themeId) {
         const key = THEME_NAMES[themeId] ? themeId : 'w95';
         if (key === 'w95') document.body.removeAttribute('data-theme');
         else document.body.setAttribute('data-theme', key);
+
         const sel = document.getElementById('themeSelect');
         if (sel) sel.value = key;
         const statTheme = document.getElementById('statTheme');
         if (statTheme) statTheme.textContent = THEME_NAMES[key];
+
+        const meta = THEME_ICONS[key] || THEME_ICONS.w95;
+        const fav = document.getElementById('appFavicon');
+        if (fav) {
+          fav.setAttribute('type', 'image/svg+xml');
+          fav.setAttribute('href', buildThemeFavicon(meta));
+        }
+        const tc = document.getElementById('appThemeColor');
+        if (tc) tc.setAttribute('content', meta.color);
+
+        const tbIcon = document.getElementById('titlebarIcon');
+        if (tbIcon) {
+          tbIcon.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${meta.inner}</svg>`;
+        }
+        const lockHero = document.getElementById('lockHeroIcon');
+        if (lockHero) {
+          lockHero.style.color = meta.color;
+          lockHero.innerHTML = `<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${meta.inner}</svg>`;
+        }
+
         safeSetItem(THEME_KEY, key);
       }
       const DEFAULT_PIN = '1234';
