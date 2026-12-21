@@ -136,6 +136,34 @@
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
     .alter-name { margin: 0; font-size: 16px; color: #000080; font-weight: 700; }
     .alter-role { margin: 2px 0 0; font-size: 12px; color: #555; }
+    .alter-avatar {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-top: 2px solid #808080;
+      border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      background: #dfdfdf;
+      flex-shrink: 0;
+    }
+    .alter-avatar-lg {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-top: 2px solid #808080;
+      border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      background: #dfdfdf;
+      flex-shrink: 0;
+    }
+    .photo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
     .front-badge { background: #1d4ed8; color: #fff; font-size: 10px; padding: 2px 5px; font-weight: 700; text-transform: uppercase; margin-left: 6px; }
 
     /* Best At & Summons Boxes */
@@ -242,11 +270,15 @@
             <select id="alterSearchField" class="w95-inset input" style="width: auto; max-width: 140px; font-weight: 600;">
               <option value="all">All fields</option>
               <option value="name">Name</option>
-              <option value="bestAt">Best At</option>
               <option value="role">Role</option>
-              <option value="summons">Summons</option>
-              <option value="tags">Tags</option>
+              <option value="source">Source</option>
+              <option value="pronouns">Pronouns</option>
+              <option value="mainSummonSong">Main Summon Song</option>
+              <option value="summons">Other Summons</option>
+              <option value="splitDate">Split Date</option>
+              <option value="bestAt">Best At</option>
               <option value="notes">Notes</option>
+              <option value="journal">Journal</option>
               <option value="status">Status</option>
             </select>
             <input id="alterSearch" type="text" class="w95-inset input" style="flex: 1; min-width: 180px; max-width: 360px;" placeholder="Search alters..." />
@@ -276,13 +308,34 @@
         <span id="alterModalTitle">Edit Alter</span>
         <button id="closeAlterModalBtn" class="w95-btn" style="padding: 1px 6px;">×</button>
       </div>
-      <form id="alterForm" class="modal-body">
+      <form id="alterForm" class="modal-body" style="max-height: 75vh; overflow-y: auto;">
+        <div class="field">
+          <label>Alter Photo</label>
+          <div class="photo-preview-row">
+            <img id="fPhotoPreview" class="alter-avatar hidden" alt="Preview" />
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+              <input id="fPhotoFile" type="file" accept="image/*" style="font-size: 11px;" />
+              <div style="display: flex; gap: 4px; align-items: center;">
+                <input id="fPhotoUrl" class="w95-inset input" placeholder="Or paste image URL..." style="font-size: 11px; padding: 3px 6px;" />
+                <button type="button" id="fPhotoClearBtn" class="w95-btn" style="padding: 3px 7px; font-size: 11px;">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="field"><label>Name</label><input id="fName" class="w95-inset input" required /></div>
         <div class="field"><label>Role</label><input id="fRole" class="w95-inset input" /></div>
+        <div class="grid-2" style="gap: 8px;">
+          <div class="field"><label>Source</label><input id="fSource" class="w95-inset input" placeholder="e.g. Fandom / Original" /></div>
+          <div class="field"><label>Pronouns</label><input id="fPronouns" class="w95-inset input" placeholder="e.g. he/him, she/her, they/them" /></div>
+        </div>
+        <div class="grid-2" style="gap: 8px;">
+          <div class="field"><label style="color: #78350f;">Main Summon Song</label><input id="fMainSummonSong" class="w95-inset input" placeholder="Song title / artist" /></div>
+          <div class="field"><label>Split Date</label><input id="fSplitDate" class="w95-inset input" placeholder="YYYY-MM-DD or approximate" /></div>
+        </div>
+        <div class="field"><label style="color: #78350f;"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Other Summons (comma separated)</label><input id="fSummons" class="w95-inset input" /></div>
         <div class="field"><label style="color: #064e3b;"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Best At (comma separated)</label><input id="fBestAt" class="w95-inset input" /></div>
-        <div class="field"><label style="color: #78350f;"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Summons (comma separated)</label><input id="fSummons" class="w95-inset input" /></div>
-        <div class="field"><label>Tags (comma separated)</label><input id="fTags" class="w95-inset input" /></div>
-        <div class="field"><label>Notes</label><textarea id="fNotes" rows="3" class="w95-inset input"></textarea></div>
+        <div class="field"><label>Notes</label><textarea id="fNotes" rows="3" class="w95-inset input" placeholder="General notes about this alter..."></textarea></div>
+        <div class="field"><label>Journal</label><textarea id="fJournal" rows="4" class="w95-inset input" placeholder="Personal journal entries, reflections, memories..."></textarea></div>
         <div style="display: flex; justify-content: flex-end; gap: 6px; padding-top: 6px;">
           <button type="button" id="cancelAlterModalBtn" class="w95-btn">Cancel</button>
           <button type="submit" class="w95-btn" style="font-weight: 700;">Save Alter</button>
@@ -563,8 +616,10 @@
       }
 
       function getUserBackupUrl(token) {
-        const base = (cloudCfg.dbUrl || '').replace(/\/+$/, '');
+        let base = (cloudCfg.dbUrl || '').trim().replace(/\?.*$/, '').replace(/\/+$/, '');
+        base = base.replace(/\/[^/]+\.json$/i, '');
         if (!base) throw new Error('Enter your Realtime Database Base URL first.');
+        if (!/^https?:\/\//i.test(base)) base = 'https://' + base;
         const uidPart = cloudCfg.uid ? ('/users/' + encodeURIComponent(cloudCfg.uid)) : '';
         return `${base}${uidPart}/osynthesia.json?auth=${encodeURIComponent(token)}`;
       }
@@ -585,7 +640,11 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            let errMsg = 'HTTP ' + res.status;
+            try { const ej = await res.json(); if (ej && ej.error) errMsg += ': ' + ej.error; } catch (_) {}
+            throw new Error(errMsg);
+          }
           cloudCfg.lastBackup = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           persistCloudCfg();
           if (syncEl) syncEl.innerHTML = '<span class="icon-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg> Cloud Synced</span>';
@@ -604,7 +663,11 @@
           const token = await ensureValidIdToken();
           const url = getUserBackupUrl(token);
           const res = await fetch(url, { method: 'GET' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            let errMsg = 'HTTP ' + res.status;
+            try { const ej = await res.json(); if (ej && ej.error) errMsg += ': ' + ej.error; } catch (_) {}
+            throw new Error(errMsg);
+          }
           const data = await res.json();
           if (!data || typeof data !== 'object') {
             showCloudMsg('No cloud backup found for this account yet.', true);
@@ -759,10 +822,13 @@
         }
         card.innerHTML = `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; border-bottom:1px solid #ccc; padding-bottom:10px; margin-bottom:12px; gap:8px;">
-            <div>
-              <div style="font-size:11px; text-transform:uppercase; color:#666; font-weight:700;">Currently Fronting</div>
-              <div style="font-size:22px; font-weight:700; color:#000080;">${esc(active.name)}</div>
-              <div style="font-size:12px; color:#555;">${esc(active.role)}</div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              ${active.photo ? `<img src="${esc(active.photo)}" alt="${esc(active.name)}" class="alter-avatar-lg" />` : ''}
+              <div>
+                <div style="font-size:11px; text-transform:uppercase; color:#666; font-weight:700;">Currently Fronting</div>
+                <div style="font-size:22px; font-weight:700; color:#000080;">${esc(active.name)}</div>
+                <div style="font-size:12px; color:#555;">${esc(active.role)}</div>
+              </div>
             </div>
             <button class="w95-btn" id="dashEditBtn">Edit Profile</button>
           </div>
@@ -792,19 +858,27 @@
 
       function getFieldText(a, field) {
         if (field === 'name') return (a.name || '').toLowerCase();
-        if (field === 'bestAt') return (Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '').toLowerCase();
         if (field === 'role') return (a.role || '').toLowerCase();
+        if (field === 'source') return (a.source || '').toLowerCase();
+        if (field === 'pronouns') return (a.pronouns || '').toLowerCase();
+        if (field === 'mainSummonSong') return (a.mainSummonSong || '').toLowerCase();
+        if (field === 'splitDate') return (a.splitDate || '').toLowerCase();
+        if (field === 'bestAt') return (Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '').toLowerCase();
         if (field === 'summons') return (Array.isArray(a.summons) ? a.summons.join(' ') : '').toLowerCase();
-        if (field === 'tags') return (Array.isArray(a.tags) ? a.tags.join(' ') : '').toLowerCase();
         if (field === 'notes') return (a.notes || '').toLowerCase();
+        if (field === 'journal') return (a.journal || '').toLowerCase();
         if (field === 'status') return (a.status || '').toLowerCase();
         return [
           a.name || '',
           a.role || '',
+          a.source || '',
+          a.pronouns || '',
+          a.mainSummonSong || '',
+          a.splitDate || '',
           a.status || '',
           a.notes || '',
+          a.journal || '',
           Array.isArray(a.bestAt) ? a.bestAt.join(' ') : '',
-          Array.isArray(a.tags) ? a.tags.join(' ') : '',
           Array.isArray(a.summons) ? a.summons.join(' ') : '',
         ].join(' ').toLowerCase();
       }
@@ -830,12 +904,16 @@
           <div class="w95-inset card">
             <div style="display:flex; flex-direction:column; gap:8px;">
               <div class="card-header">
-                <div>
-                  <div style="display:flex; align-items:center;">
+                <div style="display:flex; align-items:flex-start; gap:10px;">
+                  ${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.name)}" class="alter-avatar" />` : ''}
+                  <div>
+                    <div style="display:flex; align-items:center;">
                     <h3 class="alter-name">${esc(a.name)}</h3>
                     ${a.status === 'Fronting' ? '<span class="front-badge">Fronting</span>' : ''}
                   </div>
-                  <p class="alter-role">${esc(a.role)}</p>
+                  <p class="alter-role">${esc(a.role)}${a.pronouns ? ` • ${esc(a.pronouns)}` : ''}</p>
+                    ${(a.source || a.splitDate) ? `<div style="font-size:11px; color:#666; margin-top:2px;">${a.source ? `<strong>Source:</strong> ${esc(a.source)}` : ''}${a.source && a.splitDate ? ' • ' : ''}${a.splitDate ? `<strong>Split:</strong> ${esc(a.splitDate)}` : ''}</div>` : ''}
+                  </div>
                 </div>
                 <div class="btn-group">
                   <button class="w95-btn edit-alter-btn" data-id="${esc(a.id)}" style="padding:2px 7px; font-size:11px;">Edit</button>
@@ -856,6 +934,7 @@
 
               <div class="box-summon">
                 <div class="box-title-summon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Summons</div>
+                ${a.mainSummonSong ? `<div style="font-size:11px; margin-bottom:5px; color:#78350f;"><strong>Main Song:</strong> ${esc(a.mainSummonSong)}</div>` : ''}
                 <div class="chips">
                   ${a.summons.map((item) => `<span class="chip-summon">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="summons" data-val="${esc(item)}">×</button></span>`).join('')}
                 </div>
@@ -865,7 +944,9 @@
                 </form>
               </div>
 
-              ${a.notes ? `<p class="notes">${esc(a.notes)}</p>` : ''}
+              ${a.notes ? `<p class="notes"><strong>Notes:</strong> ${esc(a.notes)}</p>` : ''}
+              ${a.journal ? `<div class="notes" style="background:#f9fafb; border-left:2px solid #000080; padding:6px 8px; white-space:pre-wrap;"><strong>Journal:</strong>
+${esc(a.journal)}</div>` : ''}
             </div>
 
             <div style="border-top:1px solid #e5e7eb; padding-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -943,16 +1024,78 @@
 
       // Alter Modal
       const alterModal = document.getElementById('alterModal');
+      let currentPhotoData = '';
+
+      function updatePhotoPreview(src) {
+        const img = document.getElementById('fPhotoPreview');
+        if (src) {
+          img.src = src;
+          img.classList.remove('hidden');
+        } else {
+          img.src = '';
+          img.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('fPhotoFile').onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 320;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            currentPhotoData = canvas.toDataURL('image/jpeg', 0.8);
+            document.getElementById('fPhotoUrl').value = '';
+            updatePhotoPreview(currentPhotoData);
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.getElementById('fPhotoUrl').oninput = (e) => {
+        const url = e.target.value.trim();
+        currentPhotoData = url;
+        updatePhotoPreview(url);
+      };
+
+      document.getElementById('fPhotoClearBtn').onclick = () => {
+        currentPhotoData = '';
+        document.getElementById('fPhotoFile').value = '';
+        document.getElementById('fPhotoUrl').value = '';
+        updatePhotoPreview('');
+      };
+
       function openAlterModal(id) {
         editingId = id;
-        const a = id ? alters.find((x) => x.id === id) : { name: '', role: '', bestAt: [], summons: [], tags: [], notes: '' };
+        const a = id ? alters.find((x) => x.id === id) : { name: '', role: '', source: '', pronouns: '', mainSummonSong: '', splitDate: '', bestAt: [], summons: [], notes: '', journal: '', photo: '' };
+        currentPhotoData = a.photo || '';
+        document.getElementById('fPhotoFile').value = '';
+        document.getElementById('fPhotoUrl').value = (currentPhotoData && !currentPhotoData.startsWith('data:')) ? currentPhotoData : '';
+        updatePhotoPreview(currentPhotoData);
         document.getElementById('alterModalTitle').textContent = id ? `Edit ${a.name}` : 'Create New Alter';
-        document.getElementById('fName').value = a.name;
-        document.getElementById('fRole').value = a.role;
-        document.getElementById('fBestAt').value = a.bestAt.join(', ');
-        document.getElementById('fSummons').value = a.summons.join(', ');
-        document.getElementById('fTags').value = a.tags.join(', ');
-        document.getElementById('fNotes').value = a.notes;
+        document.getElementById('fName').value = a.name || '';
+        document.getElementById('fRole').value = a.role || '';
+        document.getElementById('fSource').value = a.source || '';
+        document.getElementById('fPronouns').value = a.pronouns || '';
+        document.getElementById('fMainSummonSong').value = a.mainSummonSong || '';
+        document.getElementById('fSplitDate').value = a.splitDate || '';
+        document.getElementById('fBestAt').value = (a.bestAt || []).join(', ');
+        document.getElementById('fSummons').value = (a.summons || []).join(', ');
+        document.getElementById('fNotes').value = a.notes || '';
+        document.getElementById('fJournal').value = a.journal || '';
         alterModal.classList.remove('hidden');
       }
       function closeAlterModal() { alterModal.classList.add('hidden'); }
@@ -966,10 +1109,16 @@
           id: editingId || 'alter-' + Date.now(),
           name: document.getElementById('fName').value.trim(),
           role: document.getElementById('fRole').value.trim(),
+          source: document.getElementById('fSource').value.trim(),
+          pronouns: document.getElementById('fPronouns').value.trim(),
+          mainSummonSong: document.getElementById('fMainSummonSong').value.trim(),
+          splitDate: document.getElementById('fSplitDate').value.trim(),
           bestAt: parse(document.getElementById('fBestAt').value),
           summons: parse(document.getElementById('fSummons').value),
-          tags: parse(document.getElementById('fTags').value),
+          tags: editingId ? (alters.find((x) => x.id === editingId)?.tags || []) : [],
+          photo: currentPhotoData || '',
           notes: document.getElementById('fNotes').value.trim(),
+          journal: document.getElementById('fJournal').value.trim(),
           status: editingId ? (alters.find((x) => x.id === editingId)?.status || 'Standby') : (alters.length === 0 ? 'Fronting' : 'Standby'),
         };
         if (editingId) {
