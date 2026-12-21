@@ -922,11 +922,35 @@
         uid: '',
       };
 
+      function normalizeAlters(list) {
+        if (!Array.isArray(list)) return [];
+        return list.map((a, idx) => {
+          const item = a && typeof a === 'object' ? a : {};
+          const toArr = (v) => Array.isArray(v) ? v.map((x) => String(x)).filter(Boolean) : (typeof v === 'string' && v.trim() ? v.split(',').map((x) => x.trim()).filter(Boolean) : []);
+          return {
+            id: item.id || ('alter-' + idx),
+            name: String(item.name || 'Unnamed'),
+            role: String(item.role || ''),
+            source: String(item.source || ''),
+            pronouns: String(item.pronouns || ''),
+            mainSummonSong: String(item.mainSummonSong || ''),
+            splitDate: String(item.splitDate || ''),
+            bestAt: toArr(item.bestAt),
+            summons: toArr(item.summons),
+            tags: toArr(item.tags),
+            photo: String(item.photo || ''),
+            notes: String(item.notes || ''),
+            journal: String(item.journal || ''),
+            status: item.status === 'Fronting' ? 'Fronting' : 'Standby',
+          };
+        });
+      }
+
       try {
         const saved = safeGetItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed.alters)) alters = parsed.alters;
+          if (Array.isArray(parsed.alters)) alters = normalizeAlters(parsed.alters);
           if (Array.isArray(parsed.logs)) logs = parsed.logs;
         }
         const savedCloud = safeGetItem(CLOUD_KEY);
@@ -1101,7 +1125,7 @@
             showCloudMsg('No cloud backup found for this account yet.', true);
             return;
           }
-          if (Array.isArray(data.alters)) alters = data.alters;
+          if (Array.isArray(data.alters)) alters = normalizeAlters(data.alters);
           if (Array.isArray(data.logs)) logs = data.logs;
           safeSetItem(STORAGE_KEY, JSON.stringify({ alters, logs }));
           cloudCfg.lastBackup = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1263,11 +1287,11 @@
           <div class="grid-2" style="margin-bottom:12px;">
             <div class="box-best">
               <div class="box-title-best"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Best At</div>
-              <div class="chips">${active.bestAt.length ? active.bestAt.map((b) => `<span class="chip-best">${esc(b)}</span>`).join('') : '<span style="font-size:11px;color:#666;">None yet</span>'}</div>
+              <div class="chips">${(active.bestAt || []).length ? active.bestAt.map((b) => `<span class="chip-best">${esc(b)}</span>`).join('') : '<span style="font-size:11px;color:#666;">None yet</span>'}</div>
             </div>
             <div class="box-summon">
               <div class="box-title-summon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Summons</div>
-              <div class="chips">${active.summons.length ? active.summons.map((s) => `<span class="chip-summon">${esc(s)}</span>`).join('') : '<span style="font-size:11px;color:#666;">None yet</span>'}</div>
+              <div class="chips">${(active.summons || []).length ? active.summons.map((s) => `<span class="chip-summon">${esc(s)}</span>`).join('') : '<span style="font-size:11px;color:#666;">None yet</span>'}</div>
             </div>
           </div>
           <div style="border-top:1px solid #ccc; padding-top:10px;">
@@ -1352,7 +1376,7 @@
               <div class="box-best">
                 <div class="box-title-best"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Best At</div>
                 <div class="chips">
-                  ${a.bestAt.map((item) => `<span class="chip-best">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="bestAt" data-val="${esc(item)}">×</button></span>`).join('')}
+                  ${(a.bestAt || []).map((item) => `<span class="chip-best">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="bestAt" data-val="${esc(item)}">×</button></span>`).join('')}
                 </div>
                 <form class="inline-form add-chip-form" data-id="${esc(a.id)}" data-field="bestAt">
                   <input type="text" class="w95-inset input" style="padding:3px 6px; font-size:11px;" placeholder="Add skill..." />
@@ -1364,7 +1388,7 @@
                 <div class="box-title-summon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Summons</div>
                 ${a.mainSummonSong ? `<div style="font-size:11px; margin-bottom:5px; color:#78350f;"><strong>Main Song:</strong> ${esc(a.mainSummonSong)}</div>` : ''}
                 <div class="chips">
-                  ${a.summons.map((item) => `<span class="chip-summon">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="summons" data-val="${esc(item)}">×</button></span>`).join('')}
+                  ${(a.summons || []).map((item) => `<span class="chip-summon">${esc(item)} <button class="chip-x rm-chip-btn" data-id="${esc(a.id)}" data-field="summons" data-val="${esc(item)}">×</button></span>`).join('')}
                 </div>
                 <form class="inline-form add-chip-form" data-id="${esc(a.id)}" data-field="summons">
                   <input type="text" class="w95-inset input" style="padding:3px 6px; font-size:11px;" placeholder="Add summon..." />
@@ -1378,7 +1402,7 @@ ${esc(a.journal)}</div>` : ''}
             </div>
 
             <div style="border-top:1px solid #e5e7eb; padding-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-              <div style="display:flex; flex-wrap:wrap; gap:4px;">${a.tags.map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">${(a.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
               <button class="w95-btn set-front-btn" data-id="${esc(a.id)}" style="font-weight:700; font-size:11px;">Set Fronting</button>
             </div>
           </div>
@@ -1822,9 +1846,9 @@ ${esc(a.journal)}</div>` : ''}
 name: "${a.name}"
 role: "${a.role}"
 status: "${a.status}"
-tags: [${a.tags.map((t) => `"${t}"`).join(', ')}]
-best_at: [${a.bestAt.map((b) => `"${b}"`).join(', ')}]
-summons: [${a.summons.map((s) => `"${s}"`).join(', ')}]
+tags: [${(a.tags || []).map((t) => `"${t}"`).join(', ')}]
+best_at: [${(a.bestAt || []).map((b) => `"${b}"`).join(', ')}]
+summons: [${(a.summons || []).map((s) => `"${s}"`).join(', ')}]
 ---
 
 # ${a.name}
@@ -1832,10 +1856,10 @@ summons: [${a.summons.map((s) => `"${s}"`).join(', ')}]
 **Role:** ${a.role}
 
 ## Best At
-${a.bestAt.map((b) => `- ${b}`).join('\n') || '- (none)'}
+${(a.bestAt || []).map((b) => `- ${b}`).join('\n') || '- (none)'}
 
 ## Summons
-${a.summons.map((s) => `- ${s}`).join('\n') || '- (none)'}
+${(a.summons || []).map((s) => `- ${s}`).join('\n') || '- (none)'}
 
 ## Notes
 ${a.notes || ''}
